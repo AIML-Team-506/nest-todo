@@ -9,5 +9,6 @@ import { Todo } from 'src/entities/todo.entity';
   imports: [TypeOrmModule.forFeature([Todo])],
   controllers: [TodoController],
   providers: [TodoService],
+  exports: [TodoService],
 })
 export class TodoModule {}

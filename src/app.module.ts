@@ -6,6 +6,7 @@ import { ConfigModule } from '@nestjs/config';
 import { TodoModule } from './api/todo/todo.module';
 import { UsersModule } from './api/users/users.module';
 import { AuthModule } from './api/auth/auth.module';
+import { AiModule } from './api/ai/ai.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { AuthModule } from './api/auth/auth.module';
     TodoModule,
     UsersModule,
     AuthModule,
+    AiModule,
   ],
 })
 export class AppModule {}
