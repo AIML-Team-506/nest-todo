@@ -20,6 +20,17 @@ async function bootstrap() {
     .setTitle('Todo API')
     .setDescription('Simple Todo CRUD with Postgres & TypeORM')
     .setVersion('1.0')
+    .addBearerAuth( // <-- This is CRITICAL
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        name: 'JWT',
+        description: 'Enter JWT token',
+        in: 'header',
+      },
+      'bearer', // This name must match @ApiBearerAuth('JWT-auth') if used
+    )
     .build();
 
   const document = SwaggerModule.createDocument(app, config);

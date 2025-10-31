@@ -4,6 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 // import { TodoModule } from './todo/todo.module';
 import { ConfigModule } from '@nestjs/config';
 import { TodoModule } from './api/todo/todo.module';
+import { UsersModule } from './api/users/users.module';
+import { AuthModule } from './api/auth/auth.module';
 
 @Module({
   imports: [
@@ -18,12 +20,13 @@ import { TodoModule } from './api/todo/todo.module';
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
       synchronize: true, // dev only; set false in production and use migrations
       logging: true,
-
-        ssl: {
-    rejectUnauthorized: false, // for Render / Neon / Railway, etc.
-  },
+      ssl: {
+        rejectUnauthorized: false, // for Render / Neon / Railway, etc.
+      },
     }),
     TodoModule,
+    UsersModule,
+    AuthModule,
   ],
 })
 export class AppModule {}
